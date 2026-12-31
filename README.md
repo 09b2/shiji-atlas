@@ -4,7 +4,7 @@
 
 **读到哪一段，地图就跟到哪一年、哪一处。**
 
-[在线演示](https://duliangang.github.io/shiji-atlas/) · [白话对照版](https://jsrh.world/shiji/7.html) · [江山入画历史地图](https://jsrh.world/) · [本地运行](#本地运行) · [English](README_EN.md)
+[在线演示](https://duliangang.github.io/shiji-atlas/?v=7&s=5) · [白话对照版](https://jsrh.world/shiji/7.html) · [江山入画历史地图](https://jsrh.world/) · [本地运行](#本地运行) · [English](README_EN.md)
 
 </div>
 

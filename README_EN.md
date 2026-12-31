@@ -4,7 +4,7 @@
 
 **Read Sima Qian’s *Records of the Grand Historian* with a map that follows the text.**
 
-[Live demo (open-source edition)](https://duliangang.github.io/shiji-atlas/) · [Read Xiang Yu online](https://jsrh.world/shiji/7.html) · [Explore the atlas](https://jsrh.world/en/) · [Run locally](#run-locally) · [简体中文](README.md)
+[Live demo (open-source edition)](https://duliangang.github.io/shiji-atlas/?v=7&s=5) · [Read Xiang Yu online](https://jsrh.world/shiji/7.html) · [Explore the atlas](https://jsrh.world/en/) · [Run locally](#run-locally) · [简体中文](README.md)
 
 </div>
 
