@@ -4,7 +4,7 @@
 
 **读到哪一段，地图就跟到哪一年、哪一处。**
 
-[在线读《项羽本纪》](https://jsrh.world/shiji/7.html) · [江山入画历史地图](https://jsrh.world/) · [本地运行](#本地运行) · [English](README_EN.md)
+[开源版在线演示](https://duliangang.github.io/shiji-atlas/) · [在线读《项羽本纪》](https://jsrh.world/shiji/7.html) · [江山入画历史地图](https://jsrh.world/) · [本地运行](#本地运行) · [English](README_EN.md)
 
 </div>
 
@@ -34,25 +34,28 @@
 
 [![楚汉争霸人物关系图。项羽居中，周围显示刘邦、范增、韩信等人物，右侧列出关系和原文入口](docs/screenshots/relationships.webp)](docs/screenshots/relationships.webp)
 
+## 在线体验
+
+| 想从哪里开始 | 在线体验 | 操作 |
+| --- | --- | --- |
+| 垓下会师 | [卷七 · 第十节](https://duliangang.github.io/shiji-atlas/?v=7&s=10) | 点击地名，或滚动原文跟随定位 |
+| 江东 | [地域聚光](https://duliangang.github.io/shiji-atlas/?tab=regions&region=jiangdong) | 点红点进入相关章节 |
+| 楚汉争霸 | [项羽的关系图](https://duliangang.github.io/shiji-atlas/?tab=graph&person=项羽) | 点人物换焦点，点篇章回到地图 |
+| 同一年发生的事 | [时间轴](https://duliangang.github.io/shiji-atlas/?tab=timeline) | 搜索 `206` 或 `鸿门` |
+| 同一人的不同记载 | [人物索引](https://duliangang.github.io/shiji-atlas/?tab=people) | 搜索 `韩信`，查看跨卷线索 |
+
+**阅读操作**　按 `J` / `↓` 读下一节，`K` / `↑` 读上一节，`M` 打开目录。桌面端可拖动中间分隔条，也可聚焦后按左右键调整，按 `Home` 复位。关闭「跟随定位」可以固定地图读长段落。复制地址栏链接可分享当前章节、选中地域或关系图人物。
+
 ## 本地运行
 
-下载并解压源码，在包含 `index.html` 的目录运行以下命令。任意静态 HTTP 服务器都可以，下面以 Python 3 为例。
+安装 Git 和 Python 3 后，在终端运行下面两行命令。
 
 ```sh
+git clone https://github.com/duliangang/shiji-atlas.git && cd shiji-atlas
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
 打开 [本地阅读器](http://127.0.0.1:8080/)。页面使用 `fetch` 加载 JSON，直接双击 HTML 文件可能无法读取数据。
-
-| 想从哪里开始 | 启动后打开 | 操作 |
-| --- | --- | --- |
-| 垓下会师 | [卷七 · 第十节](http://127.0.0.1:8080/?v=7&s=10) | 点击地名，或滚动原文跟随定位 |
-| 江东 | [地域聚光](http://127.0.0.1:8080/?tab=regions&region=jiangdong) | 点红点进入相关章节 |
-| 楚汉争霸 | [项羽的关系图](http://127.0.0.1:8080/?tab=graph&person=项羽) | 点人物换焦点，点篇章回到地图 |
-| 同一年发生的事 | [时间轴](http://127.0.0.1:8080/?tab=timeline) | 搜索 `206` 或 `鸿门` |
-| 同一人的不同记载 | [人物索引](http://127.0.0.1:8080/?tab=people) | 搜索 `韩信`，查看跨卷线索 |
-
-**阅读操作**　按 `J` / `↓` 读下一节，`K` / `↑` 读上一节，`M` 打开目录。桌面端可拖动中间分隔条，也可聚焦后按左右键调整，按 `Home` 复位。关闭「跟随定位」可以固定地图读长段落。复制地址栏链接可分享当前章节、选中地域或关系图人物。
 
 **联网范围**　古文、索引和人物关系图随仓库提供。动态底图由 [江山入画](https://jsrh.world/) 的在线页面加载，需要联网。地图连接失败时仍可阅读、检索和查看人物关系，恢复网络后点击「重试」。[白话对照版](https://jsrh.world/shiji/) 单独提供。
 

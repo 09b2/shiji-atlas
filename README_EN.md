@@ -4,7 +4,7 @@
 
 **Read Sima Qian’s *Records of the Grand Historian* with a map that follows the text.**
 
-[Read Xiang Yu online](https://jsrh.world/shiji/7.html) · [Explore the atlas](https://jsrh.world/en/) · [Run locally](#run-locally) · [简体中文](README.md)
+[Live demo (open-source edition)](https://duliangang.github.io/shiji-atlas/) · [Read Xiang Yu online](https://jsrh.world/shiji/7.html) · [Explore the atlas](https://jsrh.world/en/) · [Run locally](#run-locally) · [简体中文](README.md)
 
 </div>
 
@@ -34,25 +34,28 @@ Open the relationship graph (关系图) and select Xiang Yu (项羽). Follow a l
 
 [![Xiang Yu at the center of the Chu–Han network with linked passages on the right](docs/screenshots/relationships.webp)](docs/screenshots/relationships.webp)
 
+## Try it online
+
+| Start here | Live demo | Try this |
+| --- | --- | --- |
+| The meeting at Gaixia | [Volume 7, section 10](https://duliangang.github.io/shiji-atlas/?v=7&s=10) | Select a place or scroll to the next passage |
+| Jiangdong | [Regions](https://duliangang.github.io/shiji-atlas/?tab=regions&region=jiangdong) | Select a red marker |
+| The Chu–Han rivalry | [Xiang Yu’s network](https://duliangang.github.io/shiji-atlas/?tab=graph&person=项羽) | Select a person, then a passage |
+| Events across volumes | [Timeline](https://duliangang.github.io/shiji-atlas/?tab=timeline) | Search for `206` or `鸿门` |
+| People | [Index](https://duliangang.github.io/shiji-atlas/?tab=people) | Search for `韩信` (Han Xin) |
+
+Use `J` or `↓` for the next section, `K` or `↑` for the previous one and `M` for the catalog. Drag the divider, or focus it and use the arrow keys. Press `Home` to restore the default split. Toggle 跟随定位 to pause automatic map tracking. Copy the URL to share a section, region or selected graph node.
+
 ## Run locally
 
-Download and extract the repository. In the directory containing `index.html`, start any static HTTP server. With Python 3, run
+With Git and Python 3 installed, run both lines in a terminal.
 
 ```sh
+git clone https://github.com/duliangang/shiji-atlas.git && cd shiji-atlas
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
 Open [the local reader](http://127.0.0.1:8080/). Opening the HTML file directly can prevent the browser from fetching the JSON files.
-
-| Start here | Local link | Try this |
-| --- | --- | --- |
-| The meeting at Gaixia | [Volume 7, section 10](http://127.0.0.1:8080/?v=7&s=10) | Select a place or scroll to the next passage |
-| Jiangdong | [Regions](http://127.0.0.1:8080/?tab=regions&region=jiangdong) | Select a red marker |
-| The Chu–Han rivalry | [Xiang Yu’s network](http://127.0.0.1:8080/?tab=graph&person=项羽) | Select a person, then a passage |
-| Events across volumes | [Timeline](http://127.0.0.1:8080/?tab=timeline) | Search for `206` or `鸿门` |
-| People | [Index](http://127.0.0.1:8080/?tab=people) | Search for `韩信` (Han Xin) |
-
-Use `J` or `↓` for the next section, `K` or `↑` for the previous one and `M` for the catalog. Drag the divider, or focus it and use the arrow keys. Press `Home` to restore the default split. Toggle 跟随定位 to pause automatic map tracking. Copy the URL to share a section, region or selected graph node.
 
 The text, indexes and SVG graph are local. The map loads from [jsrh.world](https://jsrh.world/) and requires internet access. If it fails, reading and search remain available. Select 重试 to reconnect. The [modern Chinese translation](https://jsrh.world/shiji/) is hosted separately.
 
