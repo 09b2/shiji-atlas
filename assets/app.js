@@ -161,7 +161,7 @@ function bootAtlasIframe(initialYear) {
   els.frame.src = `${ATLAS_ORIGIN}/?year=${initialYear}&presentation=1`;
   frameTimer = setTimeout(failMap, 18000);
 }
-$('#map-retry').onclick = () => bootAtlasIframe(mapYearOf(state.volData.sections[state.sectionIdx].year));
+$('#map-retry').onclick = () => state.volData && bootAtlasIframe(mapYearOf(state.volData.sections[state.sectionIdx].year));
 
 function flushView() {
   if (!pendingView || inFlight || !state.mapReady) return;
@@ -192,6 +192,7 @@ window.addEventListener('message', (ev) => {
     clearTimeout(frameTimer);
     inFlight = null;
     if (pendingView) return flushView();
+    if (!state.volData) return; // The previous camera can finish while a new volume loads.
     const sec = state.volData.sections[state.sectionIdx];
     const reg = state.indexes?.regions.find(r => r.id === state.activeRegionId);
     els.mapYearLabel.textContent = state.mode === 'regions' && reg
@@ -208,6 +209,9 @@ function projectLonLat(lon, lat) {
     Math.round(p.oy + (lat - 34) * p.ky),
   ];
 }
+
+// Match two zoom-out clicks in the atlas for the default reading view.
+const READING_ZOOM_FACTOR = 1 / (1.35 ** 2);
 
 function sendCamera(year, lon, lat, customK = null) {
   const w = els.frame.clientWidth || 640;
@@ -231,7 +235,7 @@ function sendCamera(year, lon, lat, customK = null) {
     base = {
       x: lon,
       y: lat,
-      k: Math.max(10, 0.88 * Math.min(w / 17, availH / 10)),
+      k: Math.max(10, 0.88 * Math.min(w / 17, availH / 10)) * READING_ZOOM_FACTOR,
     };
   }
 
@@ -360,6 +364,10 @@ function paintOverlay() {
   if (!activeXY) return;
   const [ax, ay] = activeXY;
 
+  const label = activePt[2] || '';
+  const boxW = Math.max(46, label.length * 16 + 20);
+  const tx = ax + boxW + 30 > w ? -boxW - 14 : 15;
+
   const pts = sec.route || [];
   let svg = '';
 
@@ -378,25 +386,23 @@ function paintOverlay() {
       const name = p[2] || '';
       const half = name.length * 7 + 5;
       const sign = xy[0] > ax ? 1 : -1;
-      const x = xy[0] + sign * (half + 10);
-      const y = xy[1];
-      const free = name && x > half && x + half < w && y > 55 && y < h - 30 &&
-        !labels.some(([a,b,r]) => Math.abs(a-x) < r+half && Math.abs(b-y) < 22) &&
-        !coords.some(([a,b]) => Math.abs(a-x) < half+8 && Math.abs(b-y) < 18) &&
-        (Math.abs(y-ay) > 30 || Math.abs(x-ax) > half + 85);
-      if (free) labels.push([x,y,half]);
+      // Try both sides and vertical offsets when the wider view clusters stops.
+      const side = sign * (half + 12);
+      const slot = name && [[side,0],[-side,0],[0,-26],[0,26],[side,-24],[-side,-24]]
+        .map(([dx,dy]) => [xy[0]+dx, xy[1]+dy])
+        .find(([x,y]) => x > half && x + half < w && y > 55 && y < h - 30 &&
+          !labels.some(([a,b,r]) => Math.abs(a-x) < r+half && Math.abs(b-y) < 22) &&
+          !coords.some(([a,b]) => Math.abs(a-x) < half+9 && Math.abs(b-y) < 18) &&
+          (Math.abs(y-ay) > 26 || x+half < ax+tx || x-half > ax+tx+boxW));
+      if (slot) labels.push([...slot,half]);
       svg += `<g class="pin-hit" data-place-idx="${idx}" transform="translate(${xy[0]} ${xy[1]})">
         <circle r="13" fill="transparent"/>
-        ${free ? `<text class="waypoint" x="${x-xy[0]}" y="5" text-anchor="middle">${escapeHtml(name)}</text>` : ''}
+        ${slot ? `<text class="waypoint" x="${slot[0]-xy[0]}" y="${slot[1]-xy[1]+5}" text-anchor="middle">${escapeHtml(name)}</text>` : ''}
         <circle r="6.5"  fill="#fffdf8" stroke="#9a341f" stroke-width="2.2"/>
         <title>${escapeHtml(p[2] || '')}</title>
       </g>`;
     });
   }
-
-  const label = activePt[2] || '';
-  const boxW = Math.max(46, label.length * 16 + 20);
-  const tx = ax + boxW + 30 > w ? -boxW - 14 : 15;
 
   svg += `<g transform="translate(${ax} ${ay})">
     <circle r="17" fill="rgba(154,52,31,0.22)" stroke="#9a341f" stroke-width="1.2"/>
