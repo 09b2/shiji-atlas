@@ -36,3 +36,9 @@ The embedded frame loads an external service. Requests expose normal network met
 古文署名西汉司马迁，来自江山入画整理的《史记》阅读数据。节名、导读、地点选取和关系标注属于现代整理内容。本项目未附现代译注、电子书文件或地图数据。现有卷文件没有逐卷底本版本记录。引用时请核对所用版本。MIT 许可针对阅读器和脚本，不代表对第三方整理成果、地图服务或截图中的底图另行授权。
 
 The text comes from Jiangshan Ruhua’s reading dataset for Sima Qian’s *Shiji*. Individual JSON files do not specify a source edition. Headings, introductions, selected coordinates and relationship labels are modern editorial material. Verify the edition when citing. The code license does not confer rights to third-party editorial material, the hosted service or the cartography visible in the screenshots.
+
+## 在线演示的来源标记 · Demo attribution
+
+官方 GitHub Pages 演示向 jsrh.world 请求嵌入地图或打开主站时，链接携带固定的 `utm_source=shiji_atlas`。服务端用访问日志估算演示加载和后续访问。该参数不含个人标识，本地运行和其他部署不添加此参数。
+
+The official GitHub Pages demo adds a constant source label to map and reader requests to jsrh.world. Server logs help estimate embedded loads and subsequent visits. The label contains no user identifier. Local and self-hosted copies omit it.

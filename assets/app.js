@@ -6,6 +6,18 @@
 
 const ATLAS_ORIGIN = 'https://jsrh.world';
 
+// A fixed source label on the official demo only. No user or session identifiers.
+function atlasLink(path) {
+  const url = new URL(path, ATLAS_ORIGIN);
+  if (location.origin === 'https://duliangang.github.io' && location.pathname.startsWith('/shiji-atlas/')) {
+    url.searchParams.set('utm_source', 'shiji_atlas');
+  }
+  return url.href;
+}
+for (const link of document.querySelectorAll('#link-atlas-main, .powered-badge')) {
+  link.href = atlasLink('/');
+}
+
 const $ = (sel, root = document) => root.querySelector(sel);
 const els = {
   volTitle: $('#vol-title'),
@@ -158,7 +170,7 @@ function bootAtlasIframe(initialYear) {
   $('#map-retry').hidden = true;
   state.mapReady = false;
   els.mapYearLabel.textContent = '地图加载中…';
-  els.frame.src = `${ATLAS_ORIGIN}/?year=${initialYear}&presentation=1`;
+  els.frame.src = atlasLink(`/?year=${initialYear}&presentation=1`);
   frameTimer = setTimeout(failMap, 18000);
 }
 $('#map-retry').onclick = () => state.volData && bootAtlasIframe(mapYearOf(state.volData.sections[state.sectionIdx].year));
@@ -247,7 +259,7 @@ function sendCamera(year, lon, lat, customK = null) {
     cy: h / 2,
   };
 
-  els.btnOpenYear.href = `${ATLAS_ORIGIN}/?year=${year}`;
+  els.btnOpenYear.href = atlasLink(`/?year=${year}`);
   if (!els.frame.src) {
     bootAtlasIframe(year);
     return;
@@ -942,7 +954,7 @@ async function loadVolume(vol, targetSec = 0) {
   document.title = `${data.title} · 史记舆图跟读 | 江山入画`;
   els.volTitle.textContent = data.title;
   els.volMeta.textContent = `卷${toZhNum(data.volume)} · ${data.category} · ${data.sections.length} 节`;
-  const shijiUrl = `${ATLAS_ORIGIN}/shiji/${data.volume}.html`;
+  const shijiUrl = atlasLink(`/shiji/${data.volume}.html`);
   els.linkFullShiji.href = shijiUrl;
   els.linkModernGo.href = shijiUrl;
 
