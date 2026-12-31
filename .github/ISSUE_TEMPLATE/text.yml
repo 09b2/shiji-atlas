@@ -1,0 +1,23 @@
+name: 史料勘误
+description: 核对原文、人物关系、年代或导读
+title: "[史料勘误] "
+labels: ["help wanted"]
+body:
+  - type: textarea
+    id: detail0
+    attributes:
+      label: "卷名、节名及相关原句"
+    validations:
+      required: true
+  - type: textarea
+    id: detail1
+    attributes:
+      label: "现有内容与建议修改"
+    validations:
+      required: true
+  - type: textarea
+    id: detail2
+    attributes:
+      label: "参考版本、卷页或公开链接"
+    validations:
+      required: true

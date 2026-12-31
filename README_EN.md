@@ -72,6 +72,8 @@ Headings and reading notes are editorial. Dates are representative. Lines join s
 
 ## Deploy and contribute
 
+[Report a correction](https://github.com/duliangang/shiji-atlas/issues/new/choose) · [Discussions](https://github.com/duliangang/shiji-atlas/discussions) · [Contributing](CONTRIBUTING_EN.md) · [Roadmap](ROADMAP.md)
+
 - **GitHub Pages** — Place the project at the repository root, choose GitHub Actions under Settings → Pages → Source and push to `main` or manually start the [workflow](.github/workflows/pages.yml).
 - **Self-hosting** — Serve `index.html`, `assets/` and `data/` together. Subdirectories are supported.
 - **Corrections** — Include the volume, section, original phrase and supporting reference. See the [data notes](docs/DATA.md), then run `python3 scripts/build_indexes.py` and `python3 scripts/check.py`.

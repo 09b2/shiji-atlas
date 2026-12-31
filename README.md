@@ -72,6 +72,10 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 ## 部署与贡献
 
+读到一处地名有疑问？[提交勘误](https://github.com/duliangang/shiji-atlas/issues/new/choose)，附上卷名、原句和依据即可。也欢迎在[讨论区](https://github.com/duliangang/shiji-atlas/discussions)分享课堂用法。
+
+[首次贡献](CONTRIBUTING.md) · [适合新手的任务](https://github.com/duliangang/shiji-atlas/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [路线图](ROADMAP.md)
+
 - **GitHub Pages**　将项目目录的内容放在仓库根目录，在 Settings → Pages → Source 选择 GitHub Actions。推送到 `main` 或手动运行 [部署工作流](.github/workflows/pages.yml)。
 - **自托管**　将 `index.html`、`assets/`、`data/` 放在同一静态目录。支持部署在子路径。
 - **修改数据**　从 [数据说明](docs/DATA.md) 开始。改完运行 `python3 scripts/build_indexes.py` 和 `python3 scripts/check.py`。提交勘误时请附卷名、节名、原句与依据。

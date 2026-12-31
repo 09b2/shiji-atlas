@@ -1,0 +1,29 @@
+name: 问题反馈
+description: 报告页面显示、操作或加载异常
+title: "[问题反馈] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: detail0
+    attributes:
+      label: "设备、浏览器和页面链接"
+    validations:
+      required: true
+  - type: textarea
+    id: detail1
+    attributes:
+      label: "复现步骤"
+    validations:
+      required: true
+  - type: textarea
+    id: detail2
+    attributes:
+      label: "实际结果与预期结果"
+    validations:
+      required: true
+  - type: textarea
+    id: detail3
+    attributes:
+      label: "截图或日志（可选，请遮盖个人信息）"
+    validations:
+      required: false

@@ -1,0 +1,23 @@
+name: 地理勘误
+description: 古地名、路线或代表年份需要核对
+title: "[地理勘误] "
+labels: ["help wanted"]
+body:
+  - type: textarea
+    id: detail0
+    attributes:
+      label: "卷名、节名或页面链接"
+    validations:
+      required: true
+  - type: textarea
+    id: detail1
+    attributes:
+      label: "当前标记和建议位置"
+    validations:
+      required: true
+  - type: textarea
+    id: detail2
+    attributes:
+      label: "依据与不确定之处（书名、卷页或链接）"
+    validations:
+      required: true
