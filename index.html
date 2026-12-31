@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>史记·舆图跟读 — 时间轴 · 人物关系图 · 地域索引 · 动态地图 | Powered by 江山入画</title>
+  <meta name="description" content="开源交互式《史记》多维读史平台：收录司马迁《史记》120 卷公版原文，提供全书时间轴、88 位核心人物索引、8 大地域聚光、交互式人物关系图谱，并与江山入画（jsrh.world）历代动态疆域地图实时联动。" />
+  <meta property="og:title" content="史记·舆图跟读 — 时间轴 × 人物关系图 × 地域筛选 × 动态地图" />
+  <meta property="og:description" content="按时间轴、历史人物、地理区域和人物关系图谱探索《史记》120 卷，右侧实时联动江山入画（jsrh.world）历代动态疆域地图。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239a341f'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='serif' fill='%23faf5ea'%3E史%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-mode="read">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-catalog" class="icon-btn" type="button" aria-label="打开目录" title="120 卷目录 (M)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>目录</span>
+      </button>
+      <div class="brand-title">
+        <span class="seal">史记</span>
+        <h1 id="vol-title">项羽本纪</h1>
+        <span id="vol-meta" class="vol-meta">卷七 · 本纪</span>
+      </div>
+    </div>
+
+    <!-- 5-Mode Explorer Switcher -->
+    <nav id="mode-nav" class="mode-nav" aria-label="探索维度">
+      <button type="button" class="mode-tab active" data-mode="read">正文</button>
+      <button type="button" class="mode-tab" data-mode="timeline">时间轴</button>
+      <button type="button" class="mode-tab" data-mode="people">人物</button>
+      <button type="button" class="mode-tab" data-mode="regions">地域</button>
+      <button type="button" class="mode-tab" data-mode="graph">关系图</button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="font-controls" role="group" aria-label="字号调节">
+        <button id="btn-font-dec" class="tool-btn" type="button" title="缩小字号">A-</button>
+        <button id="btn-font-inc" class="tool-btn" type="button" title="放大字号">A+</button>
+      </div>
+      <button id="btn-modern" class="tool-btn accent-outline" type="button" title="前往江山入画主站阅读白话全译">
+        白话全译 ↗
+      </button>
+      <a id="link-atlas-main" class="cta-pill" href="https://jsrh.world/" target="_blank" rel="noopener">
+        <span>江山入画</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="workspace" class="workspace">
+    <!-- Left Pane: 5 Switchable Views -->
+    <section id="reader-pane" class="reader-pane" aria-label="史记多维探索与正文">
+      <!-- View 1: Classical Text Reader -->
+      <div id="view-read" class="pane-view active">
+        <div id="paper" class="paper">
+          <div id="loading-state" class="loading-state">正在展开竹简…</div>
+          <div id="sections-root"></div>
+          <footer class="chapter-footer">
+            <div class="chapter-nav">
+              <button id="btn-prev-vol" class="nav-btn" type="button">← 上一卷</button>
+              <button id="btn-next-vol" class="nav-btn" type="button">下一卷 →</button>
+            </div>
+            <div class="promo-card">
+              <div class="promo-text">
+                <strong>想看白话精译、古今地名检索与 4000 年疆域演变？</strong>
+                <p>本开源项目仅收录司马迁《史记》公版原文与路线/人物/时间索引；完整白话对照、历代人物时间树与课堂标注演示请访问主站。</p>
+              </div>
+              <a id="link-full-shiji" class="promo-btn" href="https://jsrh.world/shiji/7.html" target="_blank" rel="noopener">
+                在江山入画阅读本卷全译 ↗
+              </a>
+            </div>
+          </footer>
+        </div>
+      </div>
+
+      <!-- View 2: Full-Book Chronological Timeline -->
+      <div id="view-timeline" class="pane-view">
+        <div class="explorer-wrap">
+          <div class="explorer-head">
+            <h2>全书时间轴索引</h2>
+            <p>按时间先后串联《史记》120 卷的 424 节，点击任意节点即刻定位正文并飞往当年地图。</p>
+            <div class="filter-row">
+              <input id="tl-search" type="search" placeholder="筛选年份、事件、地名或篇名（如：钜鹿、206、鸿门）…" />
+            </div>
+            <div id="tl-eras" class="pill-tabs"></div>
+          </div>
+          <div id="tl-list" class="timeline-list"></div>
+        </div>
+      </div>
+
+      <!-- View 3: Full-Book Person Index -->
+      <div id="view-people" class="pane-view">
+        <div class="explorer-wrap">
+          <div class="explorer-head">
+            <h2>人物索引</h2>
+            <p>跨 120 卷追踪 88 位核心历史人物在《史记》本纪、世家、列传中的相关段落。</p>
+            <div class="filter-row">
+              <input id="ppl-search" type="search" placeholder="搜索人物姓名（如：项羽、韩信、孔子、商鞅、霍去病）…" />
+            </div>
+            <div id="ppl-eras" class="pill-tabs"></div>
+          </div>
+          <div id="ppl-detail" class="person-detail" hidden></div>
+          <div id="ppl-grid" class="people-grid"></div>
+        </div>
+      </div>
+
+      <!-- View 4: Historical Region Explorer -->
+      <div id="view-regions" class="pane-view">
+        <div class="explorer-wrap">
+          <div class="explorer-head">
+            <h2>地域聚光</h2>
+            <p>选择区域查看相关篇章。亮区表示大致范围，点击红点阅读原文。</p>
+          </div>
+          <div id="region-cards" class="region-cards"></div>
+          <div id="region-events-head" class="sub-head"></div>
+          <div id="region-events" class="timeline-list"></div>
+        </div>
+      </div>
+
+      <!-- View 5: Interactive Character Relationship Graph -->
+      <div id="view-graph" class="pane-view">
+        <div class="explorer-wrap graph-wrap">
+          <div class="explorer-head">
+            <h2>人物关系图</h2>
+            <p>点选人物查看往来，沿着连线读回原文。</p>
+            <div id="graph-clusters" class="pill-tabs"></div>
+            <div class="graph-legend">
+              <span><i style="background:#9a341f"></i>宿敌</span>
+              <span><i style="background:#2b6cb0"></i>君臣</span>
+              <span><i style="background:#2f855a"></i>知己/同盟</span>
+              <span><i style="background:#b7791f"></i>亲族</span>
+              <span><i style="background:#6b46c1"></i>师徒/传承</span>
+            </div>
+          </div>
+          <div class="graph-stage">
+            <svg id="rel-svg" class="rel-svg" viewBox="0 0 620 420" role="img" aria-label="史记人物关系图谱"></svg>
+          </div>
+          <div id="graph-inspector" class="person-detail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Draggable Split Bar -->
+    <div id="splitter" class="splitter" role="separator" aria-orientation="vertical" aria-label="拖动调整阅读与地图比例" tabindex="0"></div>
+
+    <!-- Right: Live Interactive Historical Map powered by jsrh.world -->
+    <section id="map-pane" class="map-pane" aria-label="实时联动历史地图">
+      <iframe
+        id="atlas-frame"
+        class="atlas-frame"
+        title="江山入画中国历史动态地图"
+        loading="eager"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+
+      <!-- SVG Route & Pin Overlay synced via postMessage projection -->
+      <svg id="route-overlay" class="route-overlay" aria-hidden="true"></svg>
+
+      <!-- Floating Map Controls -->
+      <div class="map-hud-top">
+        <div class="year-badge">
+          <span id="map-year-label">地图加载中…</span><button id="map-retry" hidden type="button">重试</button>
+        </div>
+        <div class="map-actions">
+          <button id="btn-follow" class="hud-btn active" type="button" aria-pressed="true" title="自动跟随当前段落定位">跟随定位</button>
+          <button id="btn-overview" class="hud-btn" type="button" title="切换全局疆域视野">全局视野</button>
+          <a id="btn-open-year" class="hud-btn hud-link" href="https://jsrh.world/?year=-210" target="_blank" rel="noopener" title="在江山入画主站中全屏打开当年地图">
+            主站打开 ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Current Section Guide Card -->
+      <div id="guide-card" class="guide-card">
+        <div class="guide-head">
+          <span id="guide-step" class="guide-step">1 / 17</span>
+          <strong id="guide-title">少年想学什么</strong>
+          <div class="guide-step-btns">
+            <button aria-label="上一节" id="btn-prev-sec" type="button" title="上一节 (↑ / K)">‹</button>
+            <button aria-label="下一节" id="btn-next-sec" type="button" title="下一节 (↓ / J)">›</button>
+          </div>
+        </div>
+        <p id="guide-desc" class="guide-desc"></p>
+        <div id="guide-places" class="guide-places"></div>
+      </div>
+
+      <!-- Powered by jsrh.world watermark -->
+      <a class="powered-badge" href="https://jsrh.world/" target="_blank" rel="noopener">
+        地图引擎由 <strong>江山入画 · jsrh.world</strong> 驱动
+      </a>
+    </section>
+  </main>
+
+  <!-- Catalog Drawer -->
+  <dialog id="catalog-dialog" class="catalog-dialog">
+    <div class="catalog-header">
+      <h2>《史记》一百二十卷目录</h2>
+      <button id="btn-close-catalog" class="close-btn" type="button" aria-label="关闭目录">✕</button>
+    </div>
+    <div class="catalog-search-bar">
+      <input id="catalog-search" type="search" placeholder="搜索篇名，如：项羽、秦始皇、商君、刺客、匈奴…" autocomplete="off" />
+      <div class="cat-tabs" id="cat-tabs">
+        <button type="button" data-cat="全部" class="active">全部 (120)</button>
+        <button type="button" data-cat="本纪">本纪 (12)</button>
+        <button type="button" data-cat="书">书 (8)</button>
+        <button type="button" data-cat="世家">世家 (30)</button>
+        <button type="button" data-cat="列传">列传 (70)</button>
+      </div>
+    </div>
+    <div id="catalog-list" class="catalog-list"></div>
+  </dialog>
+
+  <!-- Vernacular Info Dialog -->
+  <dialog id="modern-dialog" class="info-dialog">
+    <div class="info-header">
+      <h3>白话全译与精注</h3>
+      <button id="btn-close-modern" class="close-btn" type="button" aria-label="关闭">✕</button>
+    </div>
+    <p>本开源项目（MIT License）仅收录公版《史记》古文原文，以及时间轴、人物、地域与人物关系索引。</p>
+    <p>如需边读边切<strong>全文白话对照</strong>、查看历代疆域完整演变或使用课堂标注演示，请直接前往江山入画主站（免费免注册）：</p>
+    <div class="info-actions">
+      <a id="link-modern-go" class="promo-btn" href="https://jsrh.world/shiji/7.html" target="_blank" rel="noopener">
+        前往江山入画阅读本卷白话全译 ↗
+      </a>
+    </div>
+  </dialog>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
